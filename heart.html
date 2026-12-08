@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لحبيبتي</title>
+<meta name="claude:search" content="A romantic single-page surprise. It asks a question; a right answer makes a heart fall from the top, bounce, and split open to show the message With you forever. Styled in soft pinks, with floating small hearts.">
+<style>
+:root{--bg:#fff1f4;--card:#ffffff;--ink:#4a1d2b;--muted:#9b6a78;--accent:#e8305a;--line:#f5c2cf;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d0f15;--card:#2a1620;--ink:#ffe3ea;--muted:#c28fa0;--accent:#ff4d78;--line:#4a2634}}
+:root[data-theme="dark"]{--bg:#1d0f15;--card:#2a1620;--ink:#ffe3ea;--muted:#c28fa0;--accent:#ff4d78;--line:#4a2634}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#quiz{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 22px;width:min(88vw,360px);text-align:center;transition:opacity .6s,transform .6s}
+#quiz.gone{opacity:0;transform:scale(.9);pointer-events:none}
+#quiz .em{font-size:40px}
+h1{font-size:20px;margin:10px 0 18px;line-height:1.6}
+input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:17px;text-align:center;outline:none}
+input:focus{border-color:var(--accent)}
+button{margin-top:14px;width:100%;padding:13px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:17px;font-weight:600;cursor:pointer}
+#hint{min-height:22px;margin-top:12px;font-size:14px;color:var(--muted)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#stage{position:fixed;inset:0;display:none;align-items:center;justify-content:center}
+#stage.on{display:flex}
+.heart{position:relative;width:190px;height:171px;transform:translateY(-120vh)}
+.heart.drop{animation:drop 2.4s forwards}
+@keyframes drop{
+0%{transform:translateY(-120vh);animation-timing-function:cubic-bezier(.5,0,1,.6)}
+38%{transform:translateY(0);animation-timing-function:ease-out}
+52%{transform:translateY(-130px);animation-timing-function:ease-in}
+66%{transform:translateY(0);animation-timing-function:ease-out}
+77%{transform:translateY(-60px);animation-timing-function:ease-in}
+87%{transform:translateY(0);animation-timing-function:ease-out}
+93%{transform:translateY(-18px);animation-timing-function:ease-in}
+100%{transform:translateY(0)}}
+.half{position:absolute;inset:0;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.2,.8,.3,1)}
+.half svg{width:100%;height:100%;filter:drop-shadow(0 8px 14px rgba(232,48,90,.35))}
+.l{clip-path:inset(0 50% 0 0)}.r{clip-path:inset(0 0 0 50%)}
+.open .l{transform:rotate(-32deg) translateX(-46px)}
+.open .r{transform:rotate(32deg) translateX(46px)}
+.msg{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6);opacity:0;white-space:nowrap;direction:ltr;
+font:italic 700 34px Georgia,"Times New Roman",serif;color:var(--accent);text-shadow:0 2px 12px rgba(232,48,90,.35);transition:opacity 1s .5s,transform 1s .5s,top 1.2s ease}
+.open .msg{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.up .msg{top:-95px}
+.msg2{position:absolute;left:50%;top:18%;transform:translate(-50%,-50%) scale(.7);opacity:0;white-space:nowrap;font-size:28px;font-weight:700;color:var(--accent);text-shadow:0 2px 12px rgba(232,48,90,.35);transition:opacity 1.2s,transform 1.2s}
+.show2 .msg2{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.mini{position:fixed;bottom:-30px;font-size:20px;opacity:.8;animation:up linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="quiz">
+  <div class="em">💌</div>
+  <h1 id="q"></h1>
+  <input id="a" type="text" placeholder="اكتبي إجابتك هنا" autocomplete="off">
+  <button id="go">تأكيد</button>
+  <div id="hint"></div>
+</div>
+
+<div id="stage">
+  <div class="heart" id="heart">
+    <div class="msg">With you forever</div>
+    <div class="msg2">صباح الخير يا روحي🫶🏻❤️</div>
+    <div class="half l"><svg viewBox="0 0 100 90"><path fill="#e8305a" d="M50 88C20 62 2 44 2 26 2 12 13 2 27 2c10 0 19 6 23 14 4-8 13-14 23-14 14 0 25 10 25 24 0 18-18 36-48 62z"/></svg></div>
+    <div class="half r"><svg viewBox="0 0 100 90"><path fill="#e8305a" d="M50 88C20 62 2 44 2 26 2 12 13 2 27 2c10 0 19 6 23 14 4-8 13-14 23-14 14 0 25 10 25 24 0 18-18 36-48 62z"/></svg></div>
+  </div>
+</div>
+
+<script>
+// ✏️ عدّل السؤال والإجابات المقبولة من هنا
+var QUESTION = "مين أكتر حد بيحبك في الدنيا؟";
+var ANSWERS = ["حازم", "hazem", "hazim"];
+var HINT = "فكري كويس 😉";
+
+function norm(s){
+  return String(s).toLowerCase().trim()
+    .replace(/[\u064B-\u0652]/g,"").replace(/[أإآ]/g,"ا")
+    .replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ");
+}
+var okList = ANSWERS.map(norm);
+var $ = function(id){return document.getElementById(id)};
+$("q").textContent = QUESTION;
+
+function check(){
+  var v = norm($("a").value);
+  if(okList.indexOf(v) > -1){ start(); return; }
+  $("hint").textContent = HINT;
+  var q = $("quiz"); q.classList.remove("shake"); void q.offsetWidth; q.classList.add("shake");
+}
+function start(){
+  $("quiz").classList.add("gone");
+  var st = $("stage"), h = $("heart");
+  st.classList.add("on");
+  setTimeout(function(){ h.classList.add("drop"); }, 500);
+  h.addEventListener("animationend", function(){
+    setTimeout(function(){ h.classList.add("open"); floaty(); }, 250);
+    setTimeout(function(){ h.classList.add("up"); }, 2600);
+    setTimeout(function(){ h.classList.add("show2"); }, 3900);
+  });
+}
+function floaty(){
+  var n = 0, t = setInterval(function(){
+    var s = document.createElement("div");
+    s.className = "mini"; s.textContent = ["💗","💖","💕"][n % 3];
+    s.style.left = Math.random()*95 + "vw";
+    s.style.animationDuration = (4 + Math.random()*3) + "s";
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 7500);
+    if(++n > 28) clearInterval(t);
+  }, 300);
+}
+$("go").onclick = check;
+$("a").addEventListener("keydown", function(e){ if(e.key === "Enter") check(); });
+</script>
+</body>
+</html>
